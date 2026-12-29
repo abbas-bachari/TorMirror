@@ -14,7 +14,7 @@ import time
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 TOR_INDEX = "https://download.torproject.org/tor/"
@@ -193,45 +193,44 @@ def discover_tor():
     html = get_text(TOR_INDEX)
     parser = Links()
     parser.feed(html)
-    hrefs = parser.hrefs
-    # Only stable Expert Bundle links are selected from the official download index.
-    archives = [
-        url for url in hrefs
-        if "tor-expert-bundle-" in url and url.endswith(".tar.gz")
-    ]
-    if not archives:
-        raise RuntimeError("No Tor Expert Bundle downloads found on official index.")
 
-    base = TOR_INDEX
+    # The official index contains both stable and alpha bundles.
+    # Accept only stable numeric versions (for example, 16.0.4).
     selected = {}
-    for href in archives:
-        url = href if href.startswith("http") else base + href.lstrip("/")
+    for href in parser.hrefs:
+        if "tor-expert-bundle-" not in href or not href.endswith(".tar.gz"):
+            continue
+
+        url = urljoin(TOR_INDEX, href)
         name = urlparse(url).path.rsplit("/", 1)[-1]
-        match = re.search(
+        match = re.fullmatch(
             r"tor-expert-bundle-(windows|linux|macos)-(i686|x86_64|aarch64)-"
-            r"([0-9][A-Za-z0-9.+_-]*)\.tar\.gz$",
+            r"(\d+(?:\.\d+)+)\.tar\.gz",
             name,
         )
         if not match:
             continue
+
         platform, arch, version = match.groups()
         key = f"{platform}-{arch}"
-        # Keep the newest version if the index contains multiple versions.
+        version_key = tuple(int(part) for part in version.split("."))
         current = selected.get(key)
-        if current is None or version > current[0]:
-            selected[key] = (version, url, name)
+        if current is None or version_key > current[0]:
+            selected[key] = (version_key, version, url, name)
 
     if not selected:
         raise RuntimeError("Could not parse supported stable Expert Bundle links.")
-    versions = {item[0] for item in selected.values()}
+
+    versions = {item[1] for item in selected.values()}
     if len(versions) != 1:
-        raise RuntimeError(f"Official index contains inconsistent bundle versions: {versions}")
+        raise RuntimeError(
+            f"Official index contains inconsistent bundle versions: {versions}"
+        )
     version = versions.pop()
 
     result = []
-    for _, url, name in sorted(selected.values()):
-        sig_url = url + ".asc"
-        result.append((url, sig_url, name))
+    for _, _, url, name in sorted(selected.values()):
+        result.append((url, url + ".asc", name))
     return version, result
 
 
@@ -297,7 +296,7 @@ def discover_geoip():
     for href in parser.hrefs:
         name = href.rstrip("/").rsplit("/", 1)[-1]
         if name in ("geoip", "geoip6"):
-            links[name] = href if href.startswith("http") else GEOIP_INDEX + href
+            links[name] = urljoin(GEOIP_INDEX, href)
     if set(links) != {"geoip", "geoip6"}:
         raise RuntimeError("Official GeoIP page did not expose both geoip and geoip6.")
     return version, links
