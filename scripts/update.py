@@ -162,7 +162,7 @@ def verify_tor_signature(archive: Path, signature: Path, workdir: Path):
     download(TOR_SIGNING_KEY, key_file)
 
     gnupg_home = workdir / "gnupg"
-    gnupg_home.mkdir(mode=0o700)
+    gnupg_home.mkdir(mode=0o700, exist_ok=True)
     subprocess.run(
         ["gpg", "--homedir", str(gnupg_home), "--batch", "--import", str(key_file)],
         check=True, capture_output=True, text=True,
