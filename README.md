@@ -22,11 +22,11 @@
 | Component | Mirrored version | Release |
 |:--|:--:|:--|
 | **Tor Expert Bundle** | `16.0.4` | [Download / Assets](https://github.com/abbas-bachari/TorMirror/releases/tag/tor-expert-bundle-16.0.4) |
-| **GeoIP + GeoIP6** | `20261228T001200Z` | [Download / Assets](https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261228T001200Z) |
+| **GeoIP + GeoIP6** | `20261229T001200Z` | [Download / Assets](https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261229T001200Z) |
 
 <div align="center">
 
-_Last successful synchronization (UTC):_ **2026-12-29 03:14 UTC**
+_Last successful synchronization (UTC):_ **2026-12-29 20:09 UTC**
 
 </div>
 <!-- MIRROR_STATUS_END -->
