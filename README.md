@@ -1,111 +1,93 @@
 <div align="center">
 
-# 🧅 TorMirror
+<img src="assets/header.svg" alt="TorMirror — Official Tor distribution files, mirrored automatically" width="100%">
 
-**A lightweight, automated mirror of official Tor distribution files.**
+<br>
 
-Tor Expert Bundle · GeoIP · GeoIP6
+[![Latest Tor Version](https://img.shields.io/github/v/release/abbas-bachari/TorMirror?filter=tor-expert-bundle-*&display_name=tag&label=Latest%20Tor%20Version)](https://github.com/abbas-bachari/TorMirror/releases)
+[![Latest GeoIP](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/abbas-bachari/TorMirror/main/metadata.json&query=$.geoip.version&label=Latest%20GeoIP&color=blue)](https://github.com/abbas-bachari/TorMirror/releases)
+[![Last Updated](https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/abbas-bachari/TorMirror/main/metadata.json&query=$.updated_at_display&label=Last%20Updated&color=green)](https://github.com/abbas-bachari/TorMirror)
 
-[![Update Mirror](https://github.com/abbas-bachari/TorMirror/actions/workflows/update.yml/badge.svg)](https://github.com/abbas-bachari/TorMirror/actions/workflows/update.yml)
-![GitHub release](https://img.shields.io/github/v/release/abbas-bachari/TorMirror?display_name=tag)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+**A simple, automated mirror for official Tor distribution files.**
+
+[Latest Versions](#latest-mirror-status) · [Official Sources](#official-sources) · [Releases](https://github.com/abbas-bachari/TorMirror/releases) · [Metadata](https://raw.githubusercontent.com/abbas-bachari/TorMirror/main/metadata.json)
 
 </div>
 
-<!-- MIRROR_STATUS_START -->
-## Latest mirrored versions
-
-| Component | Latest version | Release |
-|---|---:|---|
-| Tor Expert Bundle | **16.0.4** | [View release](https://github.com/abbas-bachari/TorMirror/releases/tag/tor-expert-bundle-16.0.4) |
-| GeoIP / GeoIP6 | **20261228T001200Z** | [View release](https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261228T001200Z) |
-
-**Last successful sync (UTC):** 2026-12-29T02:31:25Z
-<!-- MIRROR_STATUS_END -->
-
 ---
 
-## About
+<!-- MIRROR_STATUS_START -->
+## Latest mirror status
 
-TorMirror automatically checks the official Tor Project distribution sources, downloads new Tor Expert Bundle and GeoIP database releases, verifies the Tor bundle signatures, and republishes the files as GitHub Releases.
+| Component | Mirrored version | Release |
+|:--|:--:|:--|
+| **Tor Expert Bundle** | `16.0.4` | [Download / Assets](https://github.com/abbas-bachari/TorMirror/releases/tag/tor-expert-bundle-16.0.4) |
+| **GeoIP + GeoIP6** | `20261228T001200Z` | [Download / Assets](https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261228T001200Z) |
 
-**GitHub is used only as the destination mirror.** All mirrored files are retrieved from official Tor Project sources.
+<div align="center">
 
-## Official sources
+_Last successful synchronization (UTC):_ **2026-12-29 02:31 UTC**
 
-| Content | Official source |
-|---|---|
-| Tor Expert Bundle | <https://download.torproject.org/tor/> |
-| GeoIP and GeoIP6 | <https://tpo.pages.torproject.net/network-health/metrics/geoip-data/> |
+</div>
+<!-- MIRROR_STATUS_END -->
 
-No third-party binary or GeoIP download source is used.
+## Overview
+
+TorMirror checks the official Tor Project distribution sources, downloads updated Tor Expert Bundle archives and GeoIP databases, verifies Tor archive signatures, and publishes the files as versioned GitHub Releases.
+
+> [!IMPORTANT]
+> GitHub is used only as the destination mirror. All mirrored files are downloaded from official Tor Project sources; no third-party download mirrors are used.
 
 ## What is mirrored?
 
-### Tor Expert Bundle
+| Package | Contents |
+|:--|:--|
+| **Tor Expert Bundle** | Stable archives for supported Windows, GNU/Linux, and macOS architectures, together with their detached `.asc` signatures. |
+| **GeoIP** | The official `geoip` and `geoip6` database files. |
 
-The workflow discovers the stable platform packages published on the official Tor download index. Supported platforms are determined by the official index and currently include:
+## Official sources
 
-- Windows — i686 and x86_64
-- GNU/Linux — x86_64 and aarch64
-- macOS — x86_64 and aarch64
+| Content | Source |
+|:--|:--|
+| Tor Expert Bundle | [download.torproject.org/tor](https://download.torproject.org/tor/) |
+| GeoIP / GeoIP6 | [Tor Project GeoIP data](https://tpo.pages.torproject.net/network-health/metrics/geoip-data/) |
 
-The corresponding `.asc` signature files are mirrored alongside the archives.
+## Automation workflow
 
-### GeoIP databases
+GitHub Actions checks for updates every 12 hours. You can also start an update manually:
 
-The latest official database files are mirrored:
+1. Open the repository's **Actions** tab.
+2. Select **Update TorMirror**.
+3. Choose **Run workflow** on the `main` branch.
 
-- `geoip`
-- `geoip6`
+When an update runs, TorMirror:
 
-The GeoIP database version is read from the official Tor Project GeoIP page.
+1. Reads the official Tor Project indexes and detects the latest versions.
+2. Downloads the required archives and database files.
+3. Verifies each Tor Expert Bundle archive using its detached OpenPGP signature and the pinned signing-key fingerprint.
+4. Calculates SHA-256 hashes for the mirrored files.
+5. Publishes versioned GitHub Releases and refreshes `metadata.json` and this README.
 
-## Automation
-
-GitHub Actions runs automatically every 12 hours. It can also be started manually from the **Actions** tab using **Update TorMirror → Run workflow**.
-
-For each run, TorMirror:
-
-1. Checks the official Tor Project indexes.
-2. Detects the current stable Expert Bundle and GeoIP database versions.
-3. Downloads only when a new version needs to be mirrored.
-4. Verifies Expert Bundle OpenPGP signatures against the pinned Tor Browser Developers signing-key fingerprint.
-5. Calculates SHA-256 hashes for all mirrored files.
-6. Publishes new versioned GitHub Releases.
-7. Updates [`metadata.json`](metadata.json).
-
-If a download or verification step fails, the workflow stops rather than publishing the unverified Tor archive.
+If download or signature verification fails, the workflow stops instead of publishing an unverified Tor archive.
 
 ## Using the mirror
 
-### Latest metadata
-
-the metadata file is available at:
-
-```text
-https://raw.githubusercontent.com/abbas-bachari/TorMirror/main/metadata.json
-```
-
-### Releases
-
-Browse all mirrored versions from the repository's **Releases** page.
+- **[Browse all releases](https://github.com/abbas-bachari/TorMirror/releases)** — download files for a specific version.
+- **[Latest metadata](https://raw.githubusercontent.com/abbas-bachari/TorMirror/main/metadata.json)** — machine-readable versions, release links, source URLs, file sizes, SHA-256 hashes, and signature-verification status.
 
 Release tags use separate version streams:
 
 - `tor-expert-bundle-<version>`
 - `geoip-<database-version>`
 
-The metadata file contains the release URLs, source URLs, file names, file sizes, SHA-256 hashes, and signature-verification status.
+## Security and integrity
 
-## Trust and verification
+- Tor Expert Bundle archives are verified against detached OpenPGP signatures.
+- The expected Tor signing-key fingerprint is pinned in `scripts/update.py`.
+- SHA-256 hashes are recorded in `metadata.json` for integrity checks.
+- GeoIP files are fetched only from the official Tor Project page. Their hashes are recorded; detached signatures are not currently provided for these raw database files on that page.
 
-- Tor Expert Bundle archives are checked using their official detached OpenPGP signatures.
-- The signing-key fingerprint is pinned in `scripts/update.py` to prevent silently trusting a different key.
-- SHA-256 hashes are recorded in `metadata.json` for download-integrity checks.
-- GeoIP files are downloaded only from the official Tor Project GeoIP page. Their SHA-256 values are recorded; the official page does not currently provide detached signatures for these raw files.
-
-A successful mirror operation confirms that the Tor archive signature matched the pinned key. Consumers should still verify downloaded files against the hashes in `metadata.json`.
+A successful mirror run confirms that the Tor archive signature matches the pinned key. Consumers should also verify downloaded files against the SHA-256 values in `metadata.json`.
 
 ## Project structure
 
@@ -114,24 +96,22 @@ TorMirror/
 ├── .github/
 │   └── workflows/
 │       └── update.yml
+├── assets/
+│   └── header.svg
 ├── scripts/
 │   └── update.py
 ├── metadata.json
-├── .gitignore
 └── README.md
 ```
 
-## Notes
+## Disclaimer
 
-- TorMirror is an independent automation project and is not an official Tor Project service.
-- Tor Project remains the original publisher and source of all mirrored files.
-- GitHub Actions scheduled runs may be delayed during periods of high platform load.
-- Keep previous releases available so clients can roll back when necessary.
+TorMirror is an independent community project and is not affiliated with or endorsed by the Tor Project. Tor Project remains the original publisher and source of all mirrored files.
 
 ---
 
 <div align="center">
 
-**Built to make official Tor distribution files easier to access.**
+**Reliable access to official Tor distribution files.**
 
 </div>

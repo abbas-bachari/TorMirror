@@ -347,16 +347,21 @@ def update_readme(metadata: dict):
     tor_url = tor.get("release_url") or "https://github.com/abbas-bachari/TorMirror/releases"
     geoip_url = geoip.get("release_url") or "https://github.com/abbas-bachari/TorMirror/releases"
     updated_at = metadata.get("updated_at") or "Not available"
+    updated_at_display = metadata.get("updated_at_display") or updated_at
 
     status = f"""<!-- MIRROR_STATUS_START -->
-## Latest mirrored versions
+## Latest mirror status
 
-| Component | Latest version | Release |
-|---|---:|---|
-| Tor Expert Bundle | **{tor_version}** | [View release]({tor_url}) |
-| GeoIP / GeoIP6 | **{geoip_version}** | [View release]({geoip_url}) |
+| Component | Mirrored version | Release |
+|:--|:--:|:--|
+| **Tor Expert Bundle** | `{tor_version}` | [Download / Assets]({tor_url}) |
+| **GeoIP + GeoIP6** | `{geoip_version}` | [Download / Assets]({geoip_url}) |
 
-**Last successful sync (UTC):** {updated_at}
+<div align="center">
+
+_Last successful synchronization (UTC):_ **{updated_at_display}**
+
+</div>
 <!-- MIRROR_STATUS_END -->"""
 
     pattern = r"<!-- MIRROR_STATUS_START -->.*?<!-- MIRROR_STATUS_END -->"
@@ -382,6 +387,7 @@ def main():
         update_geoip(metadata, token, workdir)
 
     metadata["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    metadata["updated_at_display"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     METADATA_FILE.write_text(
         json.dumps(metadata, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
