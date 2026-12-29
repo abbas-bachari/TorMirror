@@ -134,8 +134,7 @@ def find_release(tag: str, token: str):
         raise
 
 
-def publish_release(tag: str, title: str, body: str, assets: list[Path],
-                    token: str) -> str:
+def publish_release(tag: str, title: str, body: str, assets: list[Path],token: str) -> str:
     release = find_release(tag, token)
     if release is None:
         release = github_api(
