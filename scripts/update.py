@@ -205,7 +205,7 @@ def discover_tor():
     base = TOR_INDEX
     selected = {}
     for href in archives:
-        url = href if url.startswith("http") else base + href.lstrip("/")
+        url = href if href.startswith("http") else base + href.lstrip("/")
         name = urlparse(url).path.rsplit("/", 1)[-1]
         match = re.search(
             r"tor-expert-bundle-(windows|linux|macos)-(i686|x86_64|aarch64)-"
