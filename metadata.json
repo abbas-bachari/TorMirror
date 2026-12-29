@@ -1,20 +1,88 @@
 {
   "schema_version": 1,
-  "updated_at": null,
+  "updated_at": "2026-12-29T02:31:25Z",
   "tor": {
-    "version": null,
-    "release_tag": null,
-    "release_url": null,
+    "version": "16.0.4",
+    "release_tag": "tor-expert-bundle-16.0.4",
+    "release_url": "https://github.com/abbas-bachari/TorMirror/releases/tag/tor-expert-bundle-16.0.4",
     "source": "https://download.torproject.org/tor/",
-    "updated_at": null,
-    "files": {}
+    "updated_at": "2026-12-29T02:31:18Z",
+    "files": {
+      "tor-expert-bundle-linux-aarch64-16.0.4.tar.gz": {
+        "name": "tor-expert-bundle-linux-aarch64-16.0.4.tar.gz",
+        "url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-linux-aarch64-16.0.4.tar.gz",
+        "size": 33545090,
+        "sha256": "e0d3c391e5e94a9052e2a88c3d37548923b6f4a1b6011645d399a0ee7932ce98",
+        "signature": "tor-expert-bundle-linux-aarch64-16.0.4.tar.gz.asc",
+        "signature_url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-linux-aarch64-16.0.4.tar.gz.asc",
+        "verified": true
+      },
+      "tor-expert-bundle-linux-x86_64-16.0.4.tar.gz": {
+        "name": "tor-expert-bundle-linux-x86_64-16.0.4.tar.gz",
+        "url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-linux-x86_64-16.0.4.tar.gz",
+        "size": 33873831,
+        "sha256": "a5ac5838df392c793e98170ff86b4de01d85e9ac11a6471e5c8b6b60c83fc6c7",
+        "signature": "tor-expert-bundle-linux-x86_64-16.0.4.tar.gz.asc",
+        "signature_url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-linux-x86_64-16.0.4.tar.gz.asc",
+        "verified": true
+      },
+      "tor-expert-bundle-macos-aarch64-16.0.4.tar.gz": {
+        "name": "tor-expert-bundle-macos-aarch64-16.0.4.tar.gz",
+        "url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-macos-aarch64-16.0.4.tar.gz",
+        "size": 19130658,
+        "sha256": "cad68d130daeaa24a10a6dd3c42174f5c20cbc0a91e84a9e0a88422fafebf0c8",
+        "signature": "tor-expert-bundle-macos-aarch64-16.0.4.tar.gz.asc",
+        "signature_url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-macos-aarch64-16.0.4.tar.gz.asc",
+        "verified": true
+      },
+      "tor-expert-bundle-macos-x86_64-16.0.4.tar.gz": {
+        "name": "tor-expert-bundle-macos-x86_64-16.0.4.tar.gz",
+        "url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-macos-x86_64-16.0.4.tar.gz",
+        "size": 19676711,
+        "sha256": "ef8d2b4e251b4649816caccac4b1006c0b44aa1d61ee7f08f3e10bb7724a6fd0",
+        "signature": "tor-expert-bundle-macos-x86_64-16.0.4.tar.gz.asc",
+        "signature_url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-macos-x86_64-16.0.4.tar.gz.asc",
+        "verified": true
+      },
+      "tor-expert-bundle-windows-i686-16.0.4.tar.gz": {
+        "name": "tor-expert-bundle-windows-i686-16.0.4.tar.gz",
+        "url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-i686-16.0.4.tar.gz",
+        "size": 23016866,
+        "sha256": "321a3a27026edbf40d0576515ea0c133b9848e36dd0e4c0e3c318d1704ce9db9",
+        "signature": "tor-expert-bundle-windows-i686-16.0.4.tar.gz.asc",
+        "signature_url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-i686-16.0.4.tar.gz.asc",
+        "verified": true
+      },
+      "tor-expert-bundle-windows-x86_64-16.0.4.tar.gz": {
+        "name": "tor-expert-bundle-windows-x86_64-16.0.4.tar.gz",
+        "url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-x86_64-16.0.4.tar.gz",
+        "size": 23887396,
+        "sha256": "a604c095282582fb7a466a47c945715f0ea148cbe8bbfe71a070970c702dbbd9",
+        "signature": "tor-expert-bundle-windows-x86_64-16.0.4.tar.gz.asc",
+        "signature_url": "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-x86_64-16.0.4.tar.gz.asc",
+        "verified": true
+      }
+    }
   },
   "geoip": {
-    "version": null,
-    "release_tag": null,
-    "release_url": null,
+    "version": "20261228T001200Z",
+    "release_tag": "geoip-20261228T001200Z",
+    "release_url": "https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261228T001200Z",
     "source": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/",
-    "updated_at": null,
-    "files": {}
+    "updated_at": "2026-12-29T02:31:25Z",
+    "files": {
+      "geoip": {
+        "name": "geoip",
+        "url": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/geoip",
+        "size": 10025731,
+        "sha256": "a7ec1dfeeff570ac6773d6e4bac22d6f331fdc1079c7365e2c3590c49220f92d"
+      },
+      "geoip6": {
+        "name": "geoip6",
+        "url": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/geoip6",
+        "size": 16895465,
+        "sha256": "969fd45ac68a53a1074000a9d4f563b2243f678fdb67c46e87ff21b7cee3dc03"
+      }
+    }
   }
 }
