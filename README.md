@@ -12,10 +12,16 @@ Tor Expert Bundle · GeoIP · GeoIP6
 
 </div>
 
-<!-- <p align="center">
-  <a href="README.md">English</a> | <a href="README.fa.md">فارسی</a>
-</p> -->
+<!-- MIRROR_STATUS_START -->
+## Latest mirrored versions
 
+| Component | Latest version | Release |
+|---|---:|---|
+| Tor Expert Bundle | **16.0.4** | [View release](https://github.com/abbas-bachari/TorMirror/releases/tag/tor-expert-bundle-16.0.4) |
+| GeoIP / GeoIP6 | **20261228T001200Z** | [View release](https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261228T001200Z) |
+
+**Last successful sync (UTC):** 2026-12-29T02:31:25Z
+<!-- MIRROR_STATUS_END -->
 
 ---
 

@@ -335,6 +335,40 @@ def update_geoip(metadata: dict, token: str, workdir: Path):
     }
 
 
+
+def update_readme(metadata: dict):
+    readme_file = ROOT / "README.md"
+    content = readme_file.read_text(encoding="utf-8")
+
+    tor = metadata.get("tor", {})
+    geoip = metadata.get("geoip", {})
+    tor_version = tor.get("version") or "Not available"
+    geoip_version = geoip.get("version") or "Not available"
+    tor_url = tor.get("release_url") or "https://github.com/abbas-bachari/TorMirror/releases"
+    geoip_url = geoip.get("release_url") or "https://github.com/abbas-bachari/TorMirror/releases"
+    updated_at = metadata.get("updated_at") or "Not available"
+
+    status = f"""<!-- MIRROR_STATUS_START -->
+## Latest mirrored versions
+
+| Component | Latest version | Release |
+|---|---:|---|
+| Tor Expert Bundle | **{tor_version}** | [View release]({tor_url}) |
+| GeoIP / GeoIP6 | **{geoip_version}** | [View release]({geoip_url}) |
+
+**Last successful sync (UTC):** {updated_at}
+<!-- MIRROR_STATUS_END -->"""
+
+    pattern = r"<!-- MIRROR_STATUS_START -->.*?<!-- MIRROR_STATUS_END -->"
+    updated_content, count = re.subn(
+        pattern, lambda _: status, content, count=1, flags=re.DOTALL
+    )
+    if count != 1:
+        raise RuntimeError("README status markers were not found exactly once.")
+
+    readme_file.write_text(updated_content, encoding="utf-8")
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     repository = os.environ.get("GITHUB_REPOSITORY")
@@ -352,6 +386,7 @@ def main():
         json.dumps(metadata, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    update_readme(metadata)
     print("TorMirror update completed.")
 
 
