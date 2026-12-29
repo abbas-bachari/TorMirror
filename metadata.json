@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "tor": {
+    "version": null,
+    "release_tag": null,
+    "release_url": null,
+    "source": "https://download.torproject.org/tor/",
+    "updated_at": null,
+    "files": {}
+  },
+  "geoip": {
+    "version": null,
+    "release_tag": null,
+    "release_url": null,
+    "source": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/",
+    "updated_at": null,
+    "files": {}
+  }
+}

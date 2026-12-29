@@ -1,0 +1,48 @@
+name: Update TorMirror
+
+on:
+  schedule:
+    - cron: "23 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tormirror-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install GnuPG
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes gnupg
+
+      - name: Update Tor bundles and GeoIP
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python scripts/update.py
+
+      - name: Commit metadata
+        run: |
+          if ! git diff --quiet -- metadata.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add metadata.json
+            git commit -m "Update mirror metadata"
+            git push
+          fi
