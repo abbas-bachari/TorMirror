@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:49:31Z",
+  "updated_at": "2026-12-30T19:43:42Z",
   "tor": {
     "version": "16.0.4",
     "release_tag": "tor-expert-bundle-16.0.4",
@@ -65,25 +65,25 @@
     }
   },
   "geoip": {
-    "version": "20261229T001200Z",
-    "release_tag": "geoip-20261229T001200Z",
-    "release_url": "https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261229T001200Z",
+    "version": "20261230T001200Z",
+    "release_tag": "geoip-20261230T001200Z",
+    "release_url": "https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20261230T001200Z",
     "source": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/",
-    "updated_at": "2026-12-29T20:09:35Z",
+    "updated_at": "2026-12-30T19:43:42Z",
     "files": {
       "geoip": {
         "name": "geoip",
         "url": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/geoip",
-        "size": 10015560,
-        "sha256": "1ea2014120290277084282ef5b8103e1f468f562279975d7ebcab459531e05e0"
+        "size": 10017032,
+        "sha256": "78c68631f12b0907dff4975a91e2b0264807965dea0e3a5029a892ef59e2bbd1"
       },
       "geoip6": {
         "name": "geoip6",
         "url": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/geoip6",
-        "size": 19248185,
-        "sha256": "03db9f229fd1ed30a64b630dd15a8c1ad966369acba669b19294f7c5dcd1e872"
+        "size": 19250213,
+        "sha256": "0f9b8c45caa604791d3953067c0435cd2b78141c60e7630d9737770d043c9570"
       }
     }
   },
-  "updated_at_display": "2026-12-30 06:49 UTC"
+  "updated_at_display": "2026-12-30 19:43 UTC"
 }
