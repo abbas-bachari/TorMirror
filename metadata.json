@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T19:59:24Z",
+  "updated_at": "2027-01-01T07:14:57Z",
   "tor": {
     "version": "16.0.4",
     "release_tag": "tor-expert-bundle-16.0.4",
@@ -85,5 +85,5 @@
       }
     }
   },
-  "updated_at_display": "2026-12-31 19:59 UTC"
+  "updated_at_display": "2027-01-01 07:14 UTC"
 }
