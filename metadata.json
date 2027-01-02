@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:46:12Z",
+  "updated_at": "2027-01-02T18:35:13Z",
   "tor": {
     "version": "16.0.4",
     "release_tag": "tor-expert-bundle-16.0.4",
@@ -65,11 +65,11 @@
     }
   },
   "geoip": {
-    "version": "20270101T000100Z",
-    "release_tag": "geoip-20270101T000100Z",
-    "release_url": "https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20270101T000100Z",
+    "version": "20270102T000100Z",
+    "release_tag": "geoip-20270102T000100Z",
+    "release_url": "https://github.com/abbas-bachari/TorMirror/releases/tag/geoip-20270102T000100Z",
     "source": "https://tpo.pages.torproject.net/network-health/metrics/geoip-data/",
-    "updated_at": "2027-01-01T20:03:13Z",
+    "updated_at": "2027-01-02T18:35:13Z",
     "files": {
       "geoip": {
         "name": "geoip",
@@ -85,5 +85,5 @@
       }
     }
   },
-  "updated_at_display": "2027-01-02 06:46 UTC"
+  "updated_at_display": "2027-01-02 18:35 UTC"
 }
